@@ -198,6 +198,38 @@ nav.sections+main>section:first-child{border-top:0;margin-top:0}
 .abstract h2{font:400 var(--fs-xs)/1.3 "Libertinus Sans",sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin:0 0 .45rem}
 .abstract p{font-size:var(--fs-md);line-height:1.58;margin:0;hyphens:auto;-webkit-hyphens:auto}
 
+/* ---------- three short animations: one video per theme, the other is hidden and never loaded ---------- */
+.anims{margin:0 0 2rem!important}
+.anims h2{font:400 var(--fs-xs)/1.3 "Libertinus Sans",sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin:0 0 .6rem}
+.anim-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.anim{margin:0}
+.anim-open{display:block;position:relative;width:100%;padding:0;background:var(--bg);border:1px solid var(--rule);border-radius:10px;overflow:hidden;cursor:zoom-in;font:inherit;color:inherit}
+.anim-open:hover{border-color:var(--rule-2)}
+.anim video,#anim-dialog video{display:block;width:100%;height:auto;aspect-ratio:1/1}
+.anim video.t-dark{display:none}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .anim video.t-dark{display:block}
+  :root:not([data-theme="light"]) .anim video.t-light{display:none}
+}
+:root[data-theme="dark"] .anim video.t-dark{display:block}
+:root[data-theme="dark"] .anim video.t-light{display:none}
+.anim-open .zoom{position:absolute;right:.45rem;bottom:.45rem;display:flex;align-items:center;justify-content:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--bg-2);color:var(--ink-2);opacity:.85}
+.anim-open:hover .zoom{color:var(--ink);opacity:1}
+.anim-open .zoom svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.anim figcaption{margin-top:.55rem}
+/* phones: one row to swipe through, with the next animation peeking in from the right */
+@media (max-width:760px){
+  .anim-row{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .anim-row::-webkit-scrollbar{display:none}
+  .anim{flex:0 0 84%;max-width:24rem;scroll-snap-align:start}
+}
+#anim-dialog{width:min(92vw,calc(100vh - 9rem),46rem);max-width:none;max-height:none;padding:0;border:1px solid var(--rule-2);border-radius:12px;background:var(--bg);color:var(--ink);overflow:hidden}
+#anim-dialog::backdrop{background:rgba(0,0,0,.6)}
+#anim-dialog p{margin:0;padding:.7rem 3rem .8rem 1rem;font-size:var(--fs-sm);line-height:1.5;color:var(--ink-2);border-top:1px solid var(--rule)}
+#anim-dialog p b{font-weight:600;color:var(--ink)}
+#anim-dialog .x{position:absolute;right:.5rem;bottom:.45rem;width:2rem;height:2rem;border:0;border-radius:50%;background:none;color:var(--ink-2);cursor:pointer;font:400 1.3rem/1 "Libertinus Sans",sans-serif}
+#anim-dialog .x:hover{color:var(--ink);background:var(--bg-2)}
+
 /* ---------- sections ---------- */
 section{border-top:1px solid var(--rule);margin-top:3.4rem;padding-top:1.6rem;max-width:var(--ww)}
 h2{position:relative;font:600 var(--fs-lg)/1.25 "Libertinus Serif",Georgia,serif;margin:0 0 1.15rem;text-wrap:balance;max-width:var(--tw)}
@@ -455,6 +487,41 @@ noscript p{font-size:var(--fs-sm);color:var(--ink-2)}
   <h2 id="abstract-h">Abstract</h2>
   <p>Large language models (LLMs) often do not produce calibrated uncertainty estimates for their answers. We propose CAELUM, a framework that builds semantic prediction sets while separating aleatoric from epistemic uncertainty. CAELUM samples answers using an ensemble of clarification prompts, clusters them by semantic equivalence, and estimates the aleatoric and epistemic components via kernel-based von Neumann entropy before calibrating nonconformity scores with split conformal prediction. We use a weight <span class="m"><i>w</i><sub><i>λ</i></sub>(<i>x</i>) = 1 + <i>U</i><sub>ale</sub>(<i>x</i>) + <i>λ</i>&#8202;<i>U</i><sub>epi</sub>(<i>x</i>)</span> to control for the contribution of the epistemic uncertainty of each instance and fit a coefficient <span class="m"><i>λ</i><sup>⋆</sup></span> to minimize prediction set size. When the objective is nonflat and selection is stable across splits, <span class="m"><i>λ</i><sup>⋆</sup></span> could be a diagnostic, where large values may indicate epistemic dominance (retrieve, abstain) and <span class="m"><i>λ</i><sup>⋆</sup> &rarr; 0</span> aleatoric dominance (clarify). For individual queries, a log ratio <span class="m"><i>R</i>(<i>x</i>)</span> compares the weighted epistemic component with the aleatoric component. Theoretically, we demonstrate that the coverage is capped by <em>matchability</em>, the fraction of items whose reference answer appears in any sampled cluster. Empirically, this matchability can be predicted from the original question features using a lightweight classifier. We use those predictions to define a stratum and derive a conformal coverage bound within it. Across 30 LLM and dataset combinations (4&ndash;32B), mean coverage is 0.74 in the learned stratum versus 0.65 overall, averaged over the 78 evaluations using the learned classifier.</p>
 </div>
+
+<div class="anims" role="region" aria-labelledby="anims-h">
+  <h2 id="anims-h" class="sans">Animated summary</h2>
+  <div class="anim-row">
+    <figure class="anim" data-name="south-africa">
+      <button type="button" class="anim-open" aria-label="Enlarge the animation on input ambiguity">
+        <video class="t-light" muted loop playsinline preload="none" poster="media/south-africa-light.jpg" src="media/south-africa-light.mp4"></video>
+        <video class="t-dark" muted loop playsinline preload="none" poster="media/south-africa-dark.jpg" src="media/south-africa-dark.mp4"></video>
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4 M13.5 2.5 9 7 M6.5 13.5h-4v-4 M2.5 13.5 7 9"/></svg></span>
+      </button>
+      <figcaption><b>Input ambiguity.</b> One question has three correct answers, so the answers differ across clarifications. Constructed illustration with the values of Figure 1 in our paper.</figcaption>
+    </figure>
+    <figure class="anim" data-name="museum">
+      <button type="button" class="anim-open" aria-label="Enlarge the animation on missing support">
+        <video class="t-light" muted loop playsinline preload="none" poster="media/museum-light.jpg" src="media/museum-light.mp4"></video>
+        <video class="t-dark" muted loop playsinline preload="none" poster="media/museum-dark.jpg" src="media/museum-dark.mp4"></video>
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4 M13.5 2.5 9 7 M6.5 13.5h-4v-4 M2.5 13.5 7 9"/></svg></span>
+      </button>
+      <figcaption><b>Missing support.</b> The 50 answers that Qwen3-8B sampled for a TriviaQA question never contain the reference answer. Real outputs.</figcaption>
+    </figure>
+    <figure class="anim" data-name="coverage">
+      <button type="button" class="anim-open" aria-label="Enlarge the animation on the coverage ceiling">
+        <video class="t-light" muted loop playsinline preload="none" poster="media/coverage-light.jpg" src="media/coverage-light.mp4"></video>
+        <video class="t-dark" muted loop playsinline preload="none" poster="media/coverage-dark.jpg" src="media/coverage-dark.mp4"></video>
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4 M13.5 2.5 9 7 M6.5 13.5h-4v-4 M2.5 13.5 7 9"/></svg></span>
+      </button>
+      <figcaption><b>Coverage ceiling.</b> In 16 of the 18 main model&ndash;dataset combinations, coverage equals matchability, and 2 reach the 0.90 target. Values from Table 1 of our paper.</figcaption>
+    </figure>
+  </div>
+</div>
+<dialog id="anim-dialog" aria-label="Animation">
+  <video controls muted loop playsinline></video>
+  <p></p>
+  <button type="button" class="x" aria-label="Close">&times;</button>
+</dialog>
 
 <nav class="sections sans" aria-label="Sections">
   <ol>
@@ -771,6 +838,48 @@ url={https://openreview.net/forum?id=eY9UXFg5E0}
   });
   if(mq.addEventListener)mq.addEventListener("change",label);
   label();
+})();
+
+/* ---------------------------------------------------------------- animations
+   Each figure holds a light and a dark video and CSS shows one of them. Only
+   the shown video is loaded, and it plays while it is on screen. A click opens
+   it larger with controls. */
+(function(){
+  "use strict";
+  var figs=[].slice.call(document.querySelectorAll(".anim")),dlg=document.getElementById("anim-dialog");
+  if(!figs.length)return;
+  var root=document.documentElement,mq=window.matchMedia("(prefers-color-scheme: dark)");
+  function theme(){var t=root.getAttribute("data-theme");return t==="light"||t==="dark"?t:(mq.matches?"dark":"light");}
+  function play(v){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  function sync(){
+    var th=theme(),busy=dlg&&dlg.open;
+    figs.forEach(function(f){
+      var on=f.querySelector("video.t-"+th),off=f.querySelector("video.t-"+(th==="dark"?"light":"dark"));
+      if(!off.paused){off.pause();try{on.currentTime=off.currentTime;}catch(e){}}
+      if(f._seen&&!busy)play(on);else on.pause();
+    });
+  }
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target._seen=e.isIntersecting;});sync();},{threshold:.35});
+    figs.forEach(function(f){io.observe(f);});
+  }
+  new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+  if(mq.addEventListener)mq.addEventListener("change",sync);
+  if(!dlg||!dlg.showModal)return;
+  var big=dlg.querySelector("video"),cap=dlg.querySelector("p");
+  figs.forEach(function(f){
+    f.querySelector(".anim-open").addEventListener("click",function(){
+      var th=theme(),small=f.querySelector("video.t-"+th);
+      big.poster="media/"+f.dataset.name+"-"+th+".jpg";
+      big.src="media/"+f.dataset.name+"-"+th+".mp4";
+      cap.innerHTML=f.querySelector("figcaption").innerHTML;
+      dlg.showModal();sync();
+      big.addEventListener("loadedmetadata",function(){try{big.currentTime=small.currentTime;}catch(e){}},{once:true});play(big);
+    });
+  });
+  dlg.querySelector(".x").addEventListener("click",function(){dlg.close();});
+  dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close();});
+  dlg.addEventListener("close",function(){big.pause();big.removeAttribute("src");big.load();sync();});
 })();
 
 /* ---------------------------------------------------------------- section bar */
