@@ -497,7 +497,7 @@ noscript p{font-size:var(--fs-sm);color:var(--ink-2)}
         <video class="t-dark" muted loop playsinline preload="none" poster="media/south-africa-dark.jpg" src="media/south-africa-dark.mp4"></video>
         <span class="zoom" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4 M13.5 2.5 9 7 M6.5 13.5h-4v-4 M2.5 13.5 7 9"/></svg></span>
       </button>
-      <figcaption><b>Input ambiguity.</b> One question has three correct answers, so the answers differ across clarifications. Constructed illustration with the values of Figure 1 in our paper.</figcaption>
+      <figcaption><b>Input ambiguity.</b> One question has three correct answers, so the answers differ across clarifications. Constructed illustration with the values of Figure 1 of the paper.</figcaption>
     </figure>
     <figure class="anim" data-name="museum">
       <button type="button" class="anim-open" aria-label="Enlarge the animation on missing support">
@@ -513,7 +513,7 @@ noscript p{font-size:var(--fs-sm);color:var(--ink-2)}
         <video class="t-dark" muted loop playsinline preload="none" poster="media/coverage-dark.jpg" src="media/coverage-dark.mp4"></video>
         <span class="zoom" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4 M13.5 2.5 9 7 M6.5 13.5h-4v-4 M2.5 13.5 7 9"/></svg></span>
       </button>
-      <figcaption><b>Coverage ceiling.</b> In 16 of the 18 main model&ndash;dataset combinations, coverage equals matchability, and 2 reach the 0.90 target. Values from Table 1 of our paper.</figcaption>
+      <figcaption><b>Coverage ceiling.</b> In 16 of the 18 main model&ndash;dataset combinations, coverage equals matchability, and 2 reach the 0.90 target. Values from Table 1 of the paper.</figcaption>
     </figure>
   </div>
 </div>
@@ -591,7 +591,7 @@ noscript p{font-size:var(--fs-sm);color:var(--ink-2)}
 </ol>
 
 <div class="row">
-  <p>Figure 2 gives the overview from our paper, with the two calibration constants presented as controls. The first question is ambiguous and has three valid answers. The second and third are knowledge gaps: for the second, the reference was sampled; for the third, it never was.</p>
+  <p>Figure 2 gives the overview from the paper, with the two calibration constants presented as controls. The first question is ambiguous and has three valid answers. The second and third are knowledge gaps: for the second, the reference was sampled; for the third, it never was.</p>
   <aside class="note">We use a deterministic APS-style score following Romano et&nbsp;al. (2020). It is the mass of clusters ranked above the one containing the reference. The score is 0 when the selected reference cluster is first in the ranking.</aside>
 </div>
 
@@ -605,8 +605,8 @@ noscript p{font-size:var(--fs-sm);color:var(--ink-2)}
     <button type="button" id="cases-reset">Reset to λ = 2, τ̂ = 0.39</button>
   </div>
   <div class="cases" id="cases"></div>
-  <noscript><p>The interactive figure needs JavaScript. Figure 1 of our paper shows the same three queries at <span class="m"><i>λ</i><sup>⋆</sup> = 2</span> and <span class="m"><i>τ̂</i> = 0.39</span>.</p></noscript>
-  <figcaption><b>Constructed illustration</b> with <span class="m"><i>n</i> = 3</span> clarifications, <span class="m"><i>m</i> = 10</span> answers and cluster Shannon entropy, as in Figure 1 of our paper. The experiments use <span class="m"><i>n</i> = 5</span> and kernel entropy. Each row of dots is one clarification, and the color of a dot is its semantic cluster. Here <span class="m"><i>τ̂</i></span> stays fixed while <span class="m"><i>λ</i></span> moves. CAELUM refits <span class="m"><i>τ̂</i></span> for every <span class="m"><i>λ</i></span>, which offsets much of the change, so this view overstates how much <span class="m"><i>λ</i></span> matters. The museum column uses a constructed 18/12 split, where the real run in Figure 1 gave 36/14.</figcaption>
+  <noscript><p>The interactive figure needs JavaScript. Figure 1 of the paper shows the same three queries at <span class="m"><i>λ</i><sup>⋆</sup> = 2</span> and <span class="m"><i>τ̂</i> = 0.39</span>.</p></noscript>
+  <figcaption><b>Constructed illustration</b> with <span class="m"><i>n</i> = 3</span> clarifications, <span class="m"><i>m</i> = 10</span> answers and cluster Shannon entropy, as in Figure 1 of the paper. The experiments use <span class="m"><i>n</i> = 5</span> and kernel entropy. Each row of dots is one clarification, and the color of a dot is its semantic cluster. Here <span class="m"><i>τ̂</i></span> stays fixed while <span class="m"><i>λ</i></span> moves. CAELUM refits <span class="m"><i>τ̂</i></span> for every <span class="m"><i>λ</i></span>, which offsets much of the change, so this view overstates how much <span class="m"><i>λ</i></span> matters. The museum column uses a constructed 18/12 split, where the real run in Figure 1 gave 36/14.</figcaption>
 </figure>
 
 <div class="pair">
@@ -653,7 +653,7 @@ noscript p{font-size:var(--fs-sm);color:var(--ink-2)}
     <div><span class="k">Population lower bound</span><b id="r-pop">0.58</b></div>
   </div>
   <p class="result" id="strat-text">With 14 questions selected, one of them is unmatchable.</p>
-  <figcaption><b>Constructed population</b>, the twenty questions in the lower panel of Figure 1 in our paper, of which 15 are matchable. Here <span class="m"><i>α</i> = 0.10</span>. The population bound is <span class="m">(1 &minus; <i>α</i>)&#8202;ℙ(<i>m̂</i> = 1) &minus; ℙ(<i>M</i> = 0, <i>m̂</i> = 1)</span> from the same theorem. Selecting fewer questions usually lowers <span class="m"><i>ρ</i></span> and tightens the bound, but the guarantee then speaks for fewer questions. The bound is not monotone in the cut. It drops each time the selection takes in an unmatchable question, as at 10 and 16, and recovers slowly as matchable ones follow. The classifier's precision and the share it selects have to be reported together.</figcaption>
+  <figcaption><b>Constructed population</b>, the twenty questions in the lower panel of Figure 1 of the paper, of which 15 are matchable. Here <span class="m"><i>α</i> = 0.10</span>. The population bound is <span class="m">(1 &minus; <i>α</i>)&#8202;ℙ(<i>m̂</i> = 1) &minus; ℙ(<i>M</i> = 0, <i>m̂</i> = 1)</span> from the same theorem. Selecting fewer questions usually lowers <span class="m"><i>ρ</i></span> and tightens the bound, but the guarantee then speaks for fewer questions. The bound is not monotone in the cut. It drops each time the selection takes in an unmatchable question, as at 10 and 16, and recovers slowly as matchable ones follow. The classifier's precision and the share it selects have to be reported together.</figcaption>
 </figure>
 
 <details class="fold">
